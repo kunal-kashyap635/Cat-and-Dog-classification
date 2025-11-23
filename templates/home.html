@@ -1,0 +1,33 @@
+<!-- This template extends/inherits from base.html (the file we saw earlier) -->
+{% extends "base.html" %}
+
+<!-- This is where we insert our content into the base template's 'content' block -->
+{% block content %}
+<div class="upload-container text-center">
+    <h1 class="mb-4">🐶 Dog vs Cat Classifier 🐱</h1>
+    <p class="lead mb-4">Upload an image to see if it's a dog or a cat</p>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <!-- Form that will send data to /predict route when submitted -->
+            <!-- enctype="multipart/form-data" is needed for file uploads -->
+            <form method="post" enctype="multipart/form-data" action="/predict">
+                <div class="mb-3">
+                    <input class="form-control" type="file" name="file" accept="image/*" required>
+                    <div class="form-text">Only JPG, JPEG, or PNG files (max 16MB)</div>
+                </div>
+                <button type="submit" class="btn btn-primary">Classify Image</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <h5>How it works:</h5>
+        <ol class="text-start">
+            <li>Upload a clear photo of a dog or cat</li>
+            <li>Our AI model will analyze the image</li>
+            <li>See the results with confidence percentage</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

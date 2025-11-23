@@ -1,0 +1,43 @@
+<!-- Inherits the base template (base.html) for consistent layout -->
+{% extends "base.html" %}
+
+<!-- Starts the content block that will be inserted into base.html -->
+{% block content %}
+<div class="upload-container text-center">
+    <h1 class="mb-4">Classification Result</h1>
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <!-- Displays the uploaded image from the 'uploads' folder -->
+            <!-- 'img-fluid' makes it responsive (scales with screen size) -->
+            <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="preview-image img-fluid mb-3" alt="Uploaded image">
+            
+            <!-- Result heading - changes color based on dog/cat prediction -->
+            <!-- Uses 'dog-result' (blue) or 'cat-result' (orange) class -->
+            <h2 class="{{ 'dog-result' if label == 'dog' else 'cat-result' }}">
+                This is a {{ label }}!  <!-- Shows "dog" or "cat" -->
+            </h2>
+            
+            <!-- Confidence progress bar -->
+            <div class="progress mb-3" style="height: 30px;">
+                <!-- The colored bar that fills based on confidence percentage -->
+                <div class="progress-bar bg-success" role="progressbar"
+                    style="width: {{ confidence_percent }}%"
+                    aria-valuenow="{{ '%.0f'|format(confidence) }}"
+                    aria-valuemin="0" 
+                    aria-valuemax="100">
+                    {{ confidence_percent }}% confident
+                </div>
+            </div>
+            
+            <!-- Button to return to the upload page -->
+            <a href="/" class="btn btn-primary">Try Another Image</a>
+        </div>
+    </div>
+    
+    <div class="alert alert-info">
+        <strong>Note:</strong> This is an AI prediction and may not always be accurate, especially for unclear images.
+    </div>
+</div>
+{% endblock %}

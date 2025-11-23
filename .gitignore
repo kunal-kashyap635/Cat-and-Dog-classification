@@ -1,0 +1,67 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*$py.class
+
+# Virtual environment
+venv/
+.env/
+env/
+.venv/
+
+# Environment variables
+*.env
+*.ini
+
+# Logs
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# ---- Flask ----
+instance/
+*.db
+*.sqlite3
+
+# Flask secrets
+*.pem
+
+# ---- Deep Learning / ML ----
+# TensorFlow / PyTorch
+*.tfrecord
+checkpoints/
+runs/
+logs/
+*.pth
+*.pt
+*.h5
+*.ckpt
+
+# Model directories
+models/
+saved_models/
+output/
+results/
+
+# Large datasets
+data/
+datasets/
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Build ----
+build/
+dist/
+*.egg-info/
+
+# ---- Custom ignored folder ----
+petimages/
